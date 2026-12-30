@@ -22,6 +22,8 @@ Diagram Studio is a desktop-first editor for creating editable flowcharts, plann
 
 ## Setup and commands
 
+For detailed step-by-step instructions on installing prerequisites, building the native desktop executable (`.exe` / `.app` / `.AppImage`), where to find the compiled binaries, and how to run them, see **[INSTALLATION.md](INSTALLATION.md)**.
+
 ```sh
 npm install
 npm run dev

@@ -476,3 +476,24 @@
 .catalog-preset-chip.active { background: #2457b3; border-color: #2457b3; color: #fff; }
 .catalog-download-link { width: fit-content; font-size: 11px; font-weight: 500; color: #2457b3; text-decoration: none; margin-top: -2px; }
 .catalog-download-link:hover { text-decoration: underline; }
+
+.catalog-import-steps {
+  margin: 0 0 4px;
+  padding: 8px 12px 8px 26px;
+  border: 1px solid #e1e8f2;
+  border-radius: 6px;
+  background: #f5f8fc;
+  color: #4b5d76;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.catalog-import-steps li + li {
+  margin-top: 3px;
+}
+
+.catalog-imported-packs {
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #edf0f4;
+}

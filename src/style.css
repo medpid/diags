@@ -18,8 +18,8 @@ button { color: inherit; }
 button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #78a8f4; outline-offset: 2px; }
 
 .app-shell { display: flex; flex-direction: column; width: 100%; height: 100vh; min-height: 680px; overflow: hidden; background: #f7f8fa; }
-.topbar { height: 50px; flex: 0 0 50px; display: flex; align-items: center; padding: 0 18px; background: #fff; border-bottom: 1px solid var(--line); }
-.brand { display: flex; align-items: center; width: 222px; gap: 10px; }
+.topbar { height: 50px; flex: 0 0 50px; display: flex; align-items: center; padding: 0 18px 0 0; background: #fff; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; height: 100%; padding: 0 12px; gap: 10px; border-right: 1px solid var(--line); flex-shrink: 0; }
 .brand-mark { width: 31px; height: 31px; position: relative; border-radius: 9px; background: #edf3fd; }
 .brand-mark span { display: block; position: absolute; width: 9px; height: 9px; border: 1.6px solid #4779c7; border-radius: 2px; }
 .brand-mark span:nth-child(1) { left: 6px; top: 6px; }
@@ -28,10 +28,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .brand-copy { display: flex; align-items: baseline; gap: 5px; }
 .brand-copy strong { font-family: "Manrope Variable", "Trebuchet MS", sans-serif; font-size: 15px; letter-spacing: -.5px; font-weight: 800; }
 .brand-copy span { color: #8c97a8; font-size: 9px; font-weight: 700; letter-spacing: 1.35px; }
-.document-title { display: flex; align-items: center; gap: 7px; }
+.document-title { display: flex; align-items: center; gap: 8px; padding-left: 8px; }
 .document-title strong { font-size: 13px; font-weight: 600; color: var(--ink); }
 .save-status { display: inline-flex; align-items: center; }
-.save-status i { width: 7px; height: 7px; border-radius: 50%; background: #47b688; }
+.save-status i { width: 9px; height: 9px; border-radius: 50%; background: #47b688; }
 .save-status.unsaved i { background: #e8a548; }
 .top-zoom { display: inline-flex; align-items: center; gap: 2px; }
 .top-actions { margin-left: auto; display: flex; align-items: center; gap: 9px; }
@@ -73,7 +73,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .tool-list { display: flex; flex-direction: column; gap: 3px; }
 .tool-rail { overflow-y: auto; }
 .tool-group + .tool-group { margin-top: 15px; }
-.tool-group summary { display: flex; align-items: center; justify-content: space-between; padding: 0 9px 9px; color: #96a0ae; font-size: 9px; font-weight: 700; letter-spacing: 1.15px; cursor: pointer; list-style: none; }
+.tool-group summary { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 9px; color: #5f6c80; font-size: 11px; font-weight: 600; letter-spacing: 0.1px; cursor: pointer; list-style: none; }
 .tool-group summary::-webkit-details-marker { display: none; }
 .tool-group:not([open]) summary { padding-bottom: 0; }
 .tool-group:not([open]) summary svg { transform: rotate(-90deg); }
@@ -345,4 +345,95 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
   font-size: 10px;
   color: #7c8797;
   font-variant-numeric: tabular-nums;
+}
+
+.brand-logo {
+  display: block;
+  height: 36px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.save-doc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+  transition: background 140ms ease, transform 120ms ease;
+}
+
+.save-doc-button:hover {
+  background: #1d4ed8;
+}
+
+.save-doc-button:active {
+  transform: scale(0.95);
+}
+
+.save-doc-button:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.save-as-modal {
+  max-width: 360px;
+}
+
+.save-as-input-row {
+  display: flex;
+  align-items: center;
+  margin-top: 6px;
+  border: 1px solid #d5dde9;
+  border-radius: 7px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.save-as-input-row:focus-within {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+}
+
+.save-as-input-row input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  outline: none;
+  font-size: 13px;
+  color: #1f2d3d;
+}
+
+.save-as-input-row span {
+  padding: 0 10px 0 6px;
+  font-size: 12px;
+  color: #6b7a90;
+  background: #f5f7fa;
+  line-height: 36px;
+  border-left: 1px solid #e4e9f0;
+}
+
+.save-as-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.open-doc-button {
+  height: 26px;
+  padding: 0 9px;
+  font-size: 11.5px;
+  gap: 5px;
 }

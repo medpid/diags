@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 48" fill="none" role="img" aria-label="Diagram Studio">
+  <!-- Crisp royal blue squircle badge -->
+  <rect x="2" y="2" width="44" height="44" rx="13" fill="#205CE6" />
+  <!-- Geometric stencil squared D -->
+  <path
+    d="M11 24V29.5H17.5C20.2614 29.5 22 27.7614 22 25V22.5C22 19.7386 20.2614 18 17.5 18H11"
+    stroke="#FFFFFF"
+    stroke-width="3.4"
+    stroke-linecap="square"
+    stroke-linejoin="round"
+  />
+  <!-- Geometric squared rounded S -->
+  <path
+    d="M36.5 19.5C36.5 18.6716 35.8284 18 35 18H29.2C27.4327 18 26 19.2 26 20.8C26 22.4 27.4327 23.6 29.2 23.6H33.5C35.2673 23.6 36.7 24.85 36.7 26.55C36.7 28.25 35.2673 29.5 33.5 29.5H27.6C26.7163 29.5 26 28.8284 26 28"
+    stroke="#FFFFFF"
+    stroke-width="3.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Stacked centered wordmark: flowing italic serif Diagram + crisp uppercase STUDIO -->
+  <text
+    x="118"
+    y="24"
+    text-anchor="middle"
+    fill="#11224D"
+    font-family="'Palatino Linotype', 'Book Antiqua', Georgia, serif"
+    font-size="25"
+    font-weight="700"
+    font-style="italic"
+    letter-spacing="0.4"
+  >Diagram</text>
+  <text
+    x="118"
+    y="40.5"
+    text-anchor="middle"
+    fill="#2563EB"
+    font-family="'Space Grotesk', 'Segoe UI', system-ui, sans-serif"
+    font-size="10.2"
+    font-weight="700"
+    letter-spacing="6"
+  >STUDIO</text>
+</svg>

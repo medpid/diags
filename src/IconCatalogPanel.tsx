@@ -290,7 +290,7 @@ export function IconCatalogPanel({ position, onClose, onInsert, onSaveToCustom, 
       storage.setItem(IMPORTS_STORAGE_KEY, JSON.stringify(next));
       setImports({ assets: next, error: "" });
       onImportsChange?.(next);
-      setMessageTone("info");
+      setMessageTone("success");
       setMessage(`Removed imported pack "${pack}".`);
     } catch (error) {
       setMessage(error instanceof Error ? `Could not remove the pack: ${error.message}` : "Could not remove the pack.");
@@ -323,7 +323,12 @@ export function IconCatalogPanel({ position, onClose, onInsert, onSaveToCustom, 
             <div className="catalog-form-heading">
               <strong>Import extracted SVG folder</strong>
             </div>
-            <p>Choose an extracted icon folder. Up to <strong>{MAX_IMPORT_SVGS} SVGs</strong> per import; files stay local in your browser.</p>
+            <ol className="catalog-import-steps">
+              <li>Download an icon pack from the official links below (or any SVG pack) and extract the folder.</li>
+              <li>Click <strong>Choose folder</strong> and pick a folder or subcategories (up to <strong>{MAX_IMPORT_SVGS} SVGs</strong> per import; files stay local).</li>
+              <li>Edit the auto-filled <strong>Category name</strong> if you want a custom label on the left sidebar.</li>
+              <li>Confirm permission and click <strong>Import icons</strong> — the category appears immediately in the left pane.</li>
+            </ol>
             <input
               ref={folderInput}
               className="visually-hidden"
@@ -364,12 +369,12 @@ export function IconCatalogPanel({ position, onClose, onInsert, onSaveToCustom, 
             )}
             <label className="catalog-permission"><input type="checkbox" checked={permissionConfirmed} onChange={(event) => setPermissionConfirmed(event.target.checked)} /> I have permission to use these icons in diagrams.</label>
             <button className="primary-button catalog-submit" type="submit" disabled={isImporting || !filesToImport.length || !permissionConfirmed}><Plus size={14} /> {isImporting ? "Importing…" : `Import ${filesToImport.length || ""} icons`}</button>
-            {message && (
-              <div className={`catalog-message ${messageTone}`} role={messageTone === "error" ? "alert" : "status"}>
-                {message}
-              </div>
-            )}
           </form>
+        )}
+        {importOpen && message && (
+          <div className={`catalog-message ${messageTone}`} role={messageTone === "error" ? "alert" : "status"}>
+            {message}
+          </div>
         )}
 
         {detailsItem && (
@@ -438,15 +443,20 @@ export function IconCatalogPanel({ position, onClose, onInsert, onSaveToCustom, 
 
         {importOpen && (
         <section className="official-packs">
+          {imports.assets.length > 0 && (
+            <div className="catalog-imported-packs">
+              <h3>Imported packs</h3>
+              {[...new Set(imports.assets.map((asset) => asset.pack))].map((pack) => (
+                <button className="catalog-remove-pack" key={pack} onClick={() => removePack(pack)}>Remove imported pack: {pack}</button>
+              ))}
+            </div>
+          )}
           <h3>Official cloud icon packs</h3>
           <p>These official packs have terms specific to architecture diagrams. They are linked, not bundled; import extracted SVGs only if their terms allow your use.</p>
           {officialPackSources.map((pack) => (
             <article key={pack.name}>
               <div><a href={pack.url} target="_blank" rel="noopener noreferrer">{pack.name}</a><p>{pack.terms}</p></div>
             </article>
-          ))}
-          {[...new Set(imports.assets.map((asset) => asset.pack))].map((pack) => (
-            <button className="catalog-remove-pack" key={pack} onClick={() => removePack(pack)}>Remove imported pack: {pack}</button>
           ))}
         </section>
         )}

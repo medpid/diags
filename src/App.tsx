@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ChangeEvent, PointerEvent as ReactPointerEvent } from "react";
 import {
-  ArrowDownToLine,
   ArrowLeftRight,
   ArrowRight,
   CalendarRange,
@@ -758,7 +757,7 @@ function App() {
   const [center, setCenter] = useState<Point>({ x: 704, y: 346 });
   const [viewport, setViewport] = useState({ width: 1200, height: 760 });
   const [saved, setSaved] = useState(false);
-  const [diagramFilename, setDiagramFilename] = useState("untitled-diagram.json");
+  const [diagramFilename, setDiagramFilename] = useState("Untitled.json");
   const [notice, setNotice] = useState("");
   const [catalogMode, setCatalogMode] = useState<"search" | "import" | null>(null);
   const [importedAssets, setImportedAssets] = useState<IconAsset[]>(() => loadImportedAssets(window.localStorage).assets);
@@ -766,14 +765,17 @@ function App() {
   const importedPackGroups = useMemo(() => groupAssetsByPack(importedAssets), [importedAssets]);
   const customCategoryGroups = useMemo(() => groupCustomIconsByCategory(customIcons), [customIcons]);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [saveDialogOpen, setSaveDialogOpen] = useState(false);
+  const [saveNameDraft, setSaveNameDraft] = useState("my-diagram");
 
   useEffect(() => {
     function handleShortcutHelp(event: KeyboardEvent) {
       const target = event.target;
       const isEditable = target instanceof HTMLElement &&
         (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable);
-      if (event.key === "Escape" && shortcutsOpen) {
+      if (event.key === "Escape" && (shortcutsOpen || saveDialogOpen)) {
         setShortcutsOpen(false);
+        setSaveDialogOpen(false);
         return;
       }
       if (!isEditable && event.key === "?") {
@@ -783,7 +785,7 @@ function App() {
     }
     window.addEventListener("keydown", handleShortcutHelp);
     return () => window.removeEventListener("keydown", handleShortcutHelp);
-  }, [shortcutsOpen]);
+  }, [shortcutsOpen, saveDialogOpen]);
   const [exportMenuOpen, setExportMenuOpen] = useState(false);
   const exportMenuRef = useRef<HTMLDivElement>(null);
 
@@ -1693,13 +1695,30 @@ function App() {
     setEditingPageId(null);
   }
 
-  function saveDiagram() {
+  function performSave(targetName: string) {
     const updatedPages = snapshotCurrentPages();
     const payload: Diagram = { ...diagram, pages: updatedPages, activePageId };
-    downloadFile(diagramFilename, JSON.stringify(payload, null, 2), "application/json");
+    downloadFile(targetName, JSON.stringify(payload, null, 2), "application/json");
     setPages(updatedPages);
     setSaved(true);
-    setNotice("Diagram saved as JSON");
+    setNotice(`Saved ${targetName}`);
+  }
+
+  function saveDiagram() {
+    if (diagramFilename === "Untitled.json") {
+      setSaveNameDraft("my-diagram");
+      setSaveDialogOpen(true);
+      return;
+    }
+    performSave(diagramFilename);
+  }
+
+  function confirmSaveAs() {
+    const cleaned = saveNameDraft.trim().replace(/[<>:"/\\|?*]+/g, "-").replace(/\.json$/i, "").trim();
+    const targetName = `${cleaned || "Untitled"}.json`;
+    setDiagramFilename(targetName);
+    setSaveDialogOpen(false);
+    performSave(targetName);
   }
 
   function serializeExportSvg(): string | null {
@@ -2280,9 +2299,8 @@ function App() {
   return (
     <main className="app-shell">
       <header className="topbar">
-        <div className="brand">
-          <div className="brand-mark"><span /><span /><span /></div>
-          <div className="brand-copy"><strong>Diagram</strong><span>STUDIO</span></div>
+        <div className="brand" style={{ width: `${toolRailWidth}px`, flex: `0 0 ${toolRailWidth}px` }}>
+          <img className="brand-logo" src="/diagram-studio-logo.svg" alt="Diagram Studio" />
         </div>
         <div className="document-title">
           <span
@@ -2294,13 +2312,22 @@ function App() {
           </span>
           <strong>{diagramFilename}</strong>
           <button
-            className="icon-button small"
+            className="save-doc-button"
             type="button"
-            title={`Save ${diagramFilename}`}
+            title={`Save ${diagramFilename} (JSON)`}
             aria-label="Save diagram"
             onClick={saveDiagram}
           >
-            <Save size={14} />
+            <Save size={14} strokeWidth={2.2} /> Save
+          </button>
+          <button
+            className="secondary-button open-doc-button"
+            type="button"
+            title="Open diagram JSON"
+            aria-label="Open diagram"
+            onClick={() => fileInputRef.current?.click()}
+          >
+            <Upload size={14} /> Open
           </button>
         </div>
         <div className="top-actions">
@@ -2326,7 +2353,6 @@ function App() {
           <button className="icon-button" title="Undo (Ctrl+Z)" aria-label="Undo" disabled={undoRef.current.length === 0} onClick={undo}><Undo2 size={17} /></button>
           <button className="icon-button" title="Redo (Ctrl+Y)" aria-label="Redo" disabled={redoRef.current.length === 0} onClick={redo}><Redo2 size={17} /></button>
           <span className="top-divider" />
-          <button className="secondary-button" onClick={() => fileInputRef.current?.click()}><Upload size={15} /> Open</button>
           <button
             className="secondary-button"
             type="button"
@@ -2374,9 +2400,6 @@ function App() {
                 </div>
               )}
             </div>
-            <button className="primary-button" type="button" title="Save diagram as JSON" onClick={saveDiagram}>
-              <ArrowDownToLine size={15} /> Save
-            </button>
           </div>
           <input ref={fileInputRef} className="visually-hidden" type="file" accept=".json,application/json" onChange={loadDiagram} />
           {catalogMode && (
@@ -2470,7 +2493,7 @@ function App() {
                 );
               }}
             >
-              <summary><span>{category.toUpperCase()}</span><ChevronDown size={14} /></summary>
+              <summary><span>{category}</span><ChevronDown size={14} /></summary>
               <div className="tool-list shape-tool-grid">
                 {tools.map(({ id, label, shortcut, defaultText }, index) => {
                   const key = `${category}:${id}:${index}`;
@@ -2531,7 +2554,7 @@ function App() {
               );
             }}
           >
-            <summary><span>CONNECTORS</span><ChevronDown size={14} /></summary>
+            <summary><span>Connectors</span><ChevronDown size={14} /></summary>
             <div className="tool-list shape-tool-grid">
               {connectorTools.map(({ id, label, detail, shortcut, route, arrows, lineStyle, strokeWidth, startDot, endDot }) => {
                 const key = `connector:${id}`;
@@ -2570,7 +2593,7 @@ function App() {
                 );
               }}
             >
-              <summary><span>{pack.toUpperCase()}</span><ChevronDown size={14} /></summary>
+              <summary><span>{pack}</span><ChevronDown size={14} /></summary>
               <div className="tool-list shape-tool-grid">
                 {assets.map((asset) => {
                   const key = `pack:${pack}:${asset.id}`;
@@ -2609,7 +2632,7 @@ function App() {
                 );
               }}
             >
-              <summary><span>{category.toUpperCase()}</span><ChevronDown size={14} /></summary>
+              <summary><span>{category}</span><ChevronDown size={14} /></summary>
               <div className="tool-list shape-tool-grid">
                 {assets.map((asset) => {
                   const key = `custom:${category}:${asset.id}`;
@@ -3398,6 +3421,58 @@ function App() {
           </button>
         </aside>
       </div>
+      {saveDialogOpen && (
+        <div
+          className="shortcuts-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Save diagram as"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setSaveDialogOpen(false);
+          }}
+        >
+          <form
+            className="shortcuts-modal save-as-modal"
+            onSubmit={(event) => {
+              event.preventDefault();
+              confirmSaveAs();
+            }}
+          >
+            <div className="shortcuts-modal-header">
+              <h2>Save diagram</h2>
+              <button
+                type="button"
+                className="icon-button small"
+                aria-label="Close save dialog"
+                onClick={() => setSaveDialogOpen(false)}
+              >
+                <X size={15} />
+              </button>
+            </div>
+            <label className="field-label" htmlFor="save-diagram-name">File name</label>
+            <div className="save-as-input-row">
+              <input
+                id="save-diagram-name"
+                type="text"
+                value={saveNameDraft}
+                autoFocus
+                onFocus={(event) => event.target.select()}
+                onChange={(event) => setSaveNameDraft(event.target.value)}
+                placeholder="my-diagram"
+              />
+              <span>.json</span>
+            </div>
+            <div className="save-as-actions">
+              <button type="button" className="secondary-button" onClick={() => setSaveDialogOpen(false)}>
+                Cancel
+              </button>
+              <button type="submit" className="primary-button">
+                <Save size={14} /> Save
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
       {shortcutsOpen && (
         <div
           className="shortcuts-backdrop"
