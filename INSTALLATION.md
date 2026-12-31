@@ -96,9 +96,9 @@ This builds the production web frontend (`dist/`) and compiles the Rust desktop 
 
 | OS | Direct executable (no install) | Installer / Bundle | How to run |
 | --- | --- | --- | --- |
-| **Windows** | `src-tauri/target/release/diagram-studio.exe` | `src-tauri/target/release/bundle/msi/*.msi` and `src-tauri/target/release/bundle/nsis/*-setup.exe` | Double-click `diagram-studio.exe` directly, or run the `.msi` / `-setup.exe` installer and launch **Diagram Studio** from the Start Menu. |
-| **macOS** | `src-tauri/target/release/diagram-studio` | `src-tauri/target/release/bundle/macos/Diagram Studio.app` and `src-tauri/target/release/bundle/dmg/*.dmg` | Open `Diagram Studio.app` (or mount the `.dmg` and drag it to **Applications**), then launch it normally. |
-| **Linux** | `src-tauri/target/release/diagram-studio` | `src-tauri/target/release/bundle/appimage/*.AppImage` and `src-tauri/target/release/bundle/deb/*.deb` | Run `./src-tauri/target/release/diagram-studio`, make the `.AppImage` executable (`chmod +x *.AppImage && ./Diagram*.AppImage`), or install the `.deb` via `sudo dpkg -i *.deb`. |
+| **Windows** | `src-tauri/target/release/ds.exe` | `src-tauri/target/release/bundle/msi/*.msi` and `src-tauri/target/release/bundle/nsis/*-setup.exe` | Double-click `ds.exe` directly, or run the `.msi` / `-setup.exe` installer and launch **Diagram Studio** from the Start Menu. |
+| **macOS** | `src-tauri/target/release/ds` | `src-tauri/target/release/bundle/macos/Diagram Studio.app` and `src-tauri/target/release/bundle/dmg/*.dmg` | Open `Diagram Studio.app` (or mount the `.dmg` and drag it to **Applications**), then launch it normally. |
+| **Linux** | `src-tauri/target/release/ds` | `src-tauri/target/release/bundle/appimage/*.AppImage` and `src-tauri/target/release/bundle/deb/*.deb` | Run `./src-tauri/target/release/ds`, make the `.AppImage` executable (`chmod +x *.AppImage && ./Diagram*.AppImage`), or install the `.deb` via `sudo dpkg -i *.deb`. |
 
 *(Note: Tauri compiles for the OS you run the build on — build on Windows to produce `.exe` / `.msi`, on macOS for `.app` / `.dmg`, and on Linux for `.AppImage` / `.deb`.)*
 

@@ -1,6 +1,6 @@
 # Diagram Studio
 
-**[Download Diagram Studio for Windows (`diagram-studio.exe`)](https://github.com/medpid/diags/raw/main/diagram-studio.exe)**
+**[Download Diagram Studio for Windows (`ds-0.1.0.exe`)](https://github.com/medpid/diags/raw/main/ds-0.1.0.exe)**
 
 Diagram Studio is a desktop-first editor for creating editable flowcharts, planning and hierarchy diagrams, mind maps, and technical diagrams. It uses an SVG canvas, a focused set of shapes and connectors, multi-page tabs, JSON save/open, and SVG/PNG/JPEG export. The intended scope is a focused diagramming product, not full draw.io parity; mobile and tablet interfaces are outside the current scope.
 
